@@ -1,4 +1,4 @@
-const CACHE='railway-photo-hunt-v1';
+const CACHE='railway-photo-hunt-v2';
 const CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(new URL('index.html',self.registration.scope));await c.put(new URL('index.html',self.registration.scope),r)}catch{}try{const r=await fetch(CDN,{mode:'no-cors'});await c.put(CDN,r)}catch{}await self.skipWaiting()})())});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})())});
